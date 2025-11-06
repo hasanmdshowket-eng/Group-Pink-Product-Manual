@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Toner Project - Group Pink</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Using a web-safe serif font stack close to Times New Roman */
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+        /* Using a sans-serif font for UI elements for better readability */
+        .ui-font {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        }
+        
+        /* Tab styles */
+        .tab-button.active {
+            border-bottom-color: #db2777; /* pink-600 */
+            color: #c026d3; /* fuchsia-600 */
+            background-color: #fdf2f8; /* pink-50 */
+        }
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        /* Fade-in animation for tab content */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-pink-50 text-gray-800 p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto bg-white shadow-2xl rounded-xl overflow-hidden">
+        
+        <!-- === HEADER === -->
+        <header class="p-8 md:p-12 bg-cover bg-center" style="background-image: linear-gradient(rgba(131, 24, 67, 0.8), rgba(131, 24, 67, 0.8)), url('https://placehold.co/1200x300/f472b6/FFFFFF?text=Group+Pink');">
+            
+            <h2 class="text-sm font-light tracking-widest text-pink-200 uppercase ui-font">Beauty Science Mini-Project</h2>
+            <h1 class="text-4xl md:text-5xl font-bold text-white mt-2">Rose Toner Formulation</h1>
+            <p class="text-xl mt-3 text-pink-100 font-light">Master Manual by <span class="font-semibold">Group Pink</span></p>
+        </header>
+
+        <!-- === TAB NAVIGATION === -->
+        <nav class="flex flex-wrap border-b border-gray-200 bg-white sticky top-0 z-10 ui-font">
+            <button class="tab-button flex-1 p-4 font-semibold text-gray-600 border-b-4 border-transparent hover:bg-gray-50 flex items-center justify-center gap-2 active" data-tab="setup">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.096 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                1. Project Setup
+            </button>
+            <button class="tab-button flex-1 p-4 font-semibold text-gray-600 border-b-4 border-transparent hover:bg-gray-50 flex items-center justify-center gap-2" data-tab="materials">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                2. Materials & Safety
+            </button>
+            <button class="tab-button flex-1 p-4 font-semibold text-gray-600 border-b-4 border-transparent hover:bg-gray-50 flex items-center justify-center gap-2" data-tab="method">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                3. Formulation
+            </button>
+            <button class="tab-button flex-1 p-4 font-semibold text-gray-600 border-b-4 border-transparent hover:bg-gray-50 flex items-center justify-center gap-2" data-tab="testing">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+                4. Testing & Storage
+            </button>
+        </nav>
+
+        <!-- === TAB CONTENT === -->
+        <div class="p-6 md:p-10">
+
+            <!-- ===================== -->
+            <!-- === PROJECT SETUP === -->
+            <!-- ===================== -->
+            <div id="setup" class="tab-pane active">
+                <h3 class="text-3xl font-semibold text-pink-800 mb-6">1. Project Setup & Variable Selection</h3>
+
+                <div class="mb-8 p-5 bg-pink-50 border border-pink-200 rounded-lg">
+                    <h4 class="text-xl font-semibold text-pink-900 mb-2 ui-font">Primary Research Question</h4>
+                    <p class="text-lg text-pink-800">"How does the chosen **independent variable** affect the toner's comfort, safety, and sensory properties?"</p>
+                </div>
+
+                <div class="mb-8">
+                    <h4 class="text-xl font-semibold text-gray-700 mb-3 ui-font">A. Select ONE Independent Variable (Test A, B, C)</h4>
+                    <div class="overflow-x-auto rounded-lg border border-gray-200">
+                        <table class="w-full min-w-[600px]">
+                            <thead class="bg-gray-50 ui-font">
+                                <tr>
+                                    <th class="p-3 text-left text-sm font-semibold text-gray-600">Variable (Target Ranges)</th>
+                                    <th class="p-3 text-left text-sm font-semibold text-gray-600">Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr class="bg-green-50">
+                                    <td class="p-3 font-semibold">Glycerin % (Ratios: 0, 2, 4)</td>
+                                    <td class="p-3"><span class="font-semibold text-green-800">Recommended for beginners.</span> Safe, easy, noticeable effect.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold">Rose hydrosol strength (Ratios: 50, 75, 100%)</td>
+                                    <td class="p-3">—</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold">Ethanol % (Ratios: 0, 2.5, 5)</td>
+                                    <td class="p-3">Must be **$\leq 5\%$ v/v** only.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold">pH (Ratios: 4.0, 4.8, 5.5)</td>
+                                    <td class="p-3">Adjusted using citric acid.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-semibold text-gray-700 mb-3 ui-font">B. Constants & Replicates</h4>
+                     <ul class="list-disc list-outside pl-5 space-y-2">
+                        <li>**Constants:** All other variables must be kept constant. (e.g., if testing Glycerin %, keep Ethanol % and Rose Strength the same for all samples).</li>
+                        <li>**Target pH:** All samples must be within the safe-skin range of **pH 4.5–5.5**.</li>
+                        <li>**Units:** All volumes must be measured in **mL**. Use distilled water only.</li>
+                        <li>**Replicates:** Make **2 bottles per sample** (e.g., A1, A2, B1, B2) for reliable testing.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ========================= -->
+            <!-- === MATERIALS & SAFETY === -->
+            <!-- ========================= -->
+            <div id="materials" class="tab-pane">
+                <h3 class="text-3xl font-semibold text-pink-800 mb-6">2. Materials, Safety, & Hygiene</h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Materials -->
+                    <div>
+                        <h4 class="text-xl font-semibold text-gray-700 mb-3 ui-font">A. Required Materials</h4>
+                        <div class="rounded-lg border border-gray-200 overflow-hidden">
+                            <table class="w-full">
+                                <thead class="bg-gray-50 ui-font">
+                                    <tr>
+                                        <th class="p-3 text-left text-sm font-semibold text-gray-600">Item</th>
+                                        <th class="p-3 text-left text-sm font-semibold text-gray-600">Notes/Limits</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr><td class="p-3">Rose petals (food-grade)</td><td class="p-3">Dried or fresh</td></tr>
+                                    <tr><td class="p-3">Distilled water</td><td class="p-3">For formulation</td></tr>
+                                    <tr><td class="p-3">Glycerin</td><td class="p-3">**$\leq 4\%$** in final product</td></tr>
+                                    <tr><td class="p-3">Ethanol</td><td class="p-3">Optional, **$\leq 5\%$ v/v**</td></tr>
+                                    <tr><td class="p-3">Citric acid solution</td><td class="p-3">10% solution for pH adjustment</td></tr>
+                                    <tr><td class="p-3">Amber spray bottles</td><td class="p-3">Must be sanitized</td></tr>
+                                    <tr><td class="p-3">pH paper</td><td class="p-3">Must read range 2–10</td></tr>
+                                    <tr><td class="p-3">Fine cloth</td><td class="p-3">For filtering hydrosol</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Safety -->
+                    <div>
+                        <h4 class="text-xl font-semibold text-gray-700 mb-3 ui-font">B. Safety & Hygiene Protocols</h4>
+                        <ul class="space-y-3">
+                            <li class="p-3 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 rounded-r-lg">
+                                <span class="font-bold">Patch Test:</span> A **24-hour patch test** on the forearm is mandatory before use or testing.
+                            </li>
+                            <li class="p-3 bg-blue-100 border-l-4 border-blue-500 text-blue-800 rounded-r-lg">
+                                <span class="font-bold">Sanitization:</span> Wash, dry, wipe all tools with **70% alcohol**, and air-dry. Rinse bottles with alcohol.
+                            </li>
+                            <li class="p-3 bg-red-100 border-l-4 border-red-500 text-red-800 rounded-r-lg">
+                                <span class="font-bold">Flammability:</span> Ethanol is flammable. Keep away from flame and label clearly.
+                            </li>
+                            <li class="p-3 bg-red-100 border-l-4 border-red-500 text-red-800 rounded-r-lg">
+                                <span class="font-bold">Prohibited:</span> **Do not use raw fruit juice** (e.g., guava). It will grow microbes and be unstable.
+                            </li>
+                             <li class="p-3 bg-gray-100 border-l-4 border-gray-500 text-gray-800 rounded-r-lg">
+                                <span class="font-bold">Supervision:</span> Adult supervision is required for this project.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =================== -->
+            <!-- === FORMULATION === -->
+            <!-- =================== -->
+            <div id="method" class="tab-pane">
+                <h3 class="text-3xl font-semibold text-pink-800 mb-8">3. Method: Product Preparation</h3>
+
+                <ol class="relative border-l border-gray-200">
+                    <!-- Step 1 -->
+                    <li class="mb-10 ml-8">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-pink-100 rounded-full -left-4 ring-8 ring-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pink-700" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.728 5.728a1 1 0 011.414 0L11 9.586l3.854-3.854a1 1 0 111.414 1.414L12.414 11l3.854 3.854a1 1 0 01-1.414 1.414L11 12.414l-3.854 3.854a1 1 0 01-1.414-1.414L9.586 11 5.728 7.142a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </span>
+                        <h4 class="flex items-center mb-1 text-2xl font-semibold text-gray-900">Step 1: Hydrosol Extraction</h4>
+                        <time class="block mb-2 text-sm font-normal leading-none text-gray-500 ui-font">Hot Infusion Method</time>
+                        <p class="mb-4 text-base font-normal text-gray-700">1. Heat distilled water to approx. **$80^\circ\text{C}$**.<br>2. Add rose petals and cover for **$20\text{ minutes}$**.<br>3. Allow to cool, then filter through a fine cloth.</p>
+                    </li>
+                    
+                    <!-- Step 2 -->
+                    <li class="mb-10 ml-8">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-pink-100 rounded-full -left-4 ring-8 ring-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pink-700" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" /></svg>
+                        </span>
+                        <h4 class="flex items-center mb-1 text-2xl font-semibold text-gray-900">Step 2: Mixing</h4>
+                        <p class="mb-4 text-base font-normal text-gray-700">1. Combine the prepared rose water (hydrosol) with your measured amount of **Glycerin**.<br>2. If using, add **Ethanol** (ensure $\leq 5\%$ v/v total).</p>
+                    </li>
+
+                    <!-- Step 3 -->
+                    <li class="mb-10 ml-8">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-pink-100 rounded-full -left-4 ring-8 ring-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pink-700" viewBox="0 0 20 20" fill="currentColor"><path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z" /></svg>
+                        </span>
+                        <h4 class="flex items-center mb-1 text-2xl font-semibold text-gray-900">Step 3: pH Adjustment</h4>
+                        <p class="mb-4 text-base font-normal text-gray-700">1. Target pH is **$4.5 - 5.5$**.<br>2. Use 10% citric acid solution. Add **dropwise**, stir, and check with pH paper.<br>3. **Do not** go below pH 4.0 (can be irritating).</p>
+                    </li>
+
+                    <!-- Step 4 -->
+                    <li class="mb-6 ml-8">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-pink-100 rounded-full -left-4 ring-8 ring-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pink-700" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                        </span>
+                        <h4 class="flex items-center mb-1 text-2xl font-semibold text-gray-900">Step 4: Finishing & Bottling</h4>
+                        <p class="mb-4 text-base font-normal text-gray-700">1. Top up the batch with distilled water to your final volume (e.g., $100\text{ mL}$).<br>2. Check the final pH one more time.<br>3. Pour into sanitized amber spray bottles and label immediately.</p>
+                    </li>
+                </ol>
+
+                <!-- Batch Plan -->
+                <h4 class="text-xl font-semibold text-gray-700 mt-10 mb-3 ui-font">Example Batch Plan (per $100\text{mL}$ | Variable: Glycerin %)</h4>
+                <div class="overflow-x-auto rounded-lg border border-gray-200">
+                    <table class="w-full min-w-[600px] text-sm">
+                        <thead class="bg-gray-50 ui-font">
+                            <tr>
+                                <th class="p-3 text-left font-semibold text-gray-600">Sample</th>
+                                <th class="p-3 text-left font-semibold text-gray-600">Rose Hydrosol (mL)</th>
+                                <th class="p-3 text-left font-semibold text-gray-600">Glycerin (mL)</th>
+                                <th class="p-3 text-left font-semibold text-gray-600">Water q.s. (mL)*</th>
+                                <th class="p-3 text-left font-semibold text-gray-600">Ethanol (mL)</th>
+                                <th class="p-3 text-left font-semibold text-gray-600">Target pH</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="p-3 font-semibold">A (0% Gly)</td><td class="p-3">96</td><td class="p-3">0</td><td class="p-3">4</td><td class="p-3">0 (Constant)</td><td class="p-3">4.8–5.2 (Constant)</td>
+                            </tr>
+                             <tr>
+                                <td class="p-3 font-semibold">B (2% Gly)</td><td class="p-3">95</td><td class="p-3">2</td><td class="p-3">3</td><td class="p-3">0 (Constant)</td><td class="p-3">4.8–5.2 (Constant)</td>
+                            </tr>
+                             <tr>
+                                <td class="p-3 font-semibold">C (4% Gly)</td><td class="p-3">94</td><td class="p-3">4</td><td class="p-3">2</td><td class="p-3">0 (Constant)</td><td class="p-3">4.8–5.2 (Constant)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                     <p class="p-2 text-xs text-gray-600 bg-gray-50">*Water q.s. (quantity sufficient) is used to bring the total volume to $100\text{mL}$.</p>
+                </div>
+
+            </div>
+
+            <!-- ========================= -->
+            <!-- === TESTING & STORAGE === -->
+            <!-- ========================= -->
+            <div id="testing" class="tab-pane">
+                <h3 class="text-3xl font-semibold text-pink-800 mb-6">4. Testing, Evaluation, & Storage</h3>
+                
+                <!-- Metrics -->
+                <h4 class="text-xl font-semibold text-gray-700 mb-3 ui-font">A. Measurement Metrics</h4>
+                <p class="text-base mb-4">Use 8–12 panelists to get average scores for sensory data. Record all results in a log.</p>
+                <div class="overflow-x-auto rounded-lg border border-gray-200 mb-8">
+                    <table class="w-full min-w-[600px]">
+                        <thead class="bg-gray-50 ui-font">
+                            <tr>
+                                <th class="p-3 text-left text-sm font-semibold text-gray-600">Metric</th>
+                                <th class="p-3 text-left text-sm font-semibold text-gray-600">Target / Scale</th>
+                                <th class="p-3 text-left text-sm font-semibold text-gray-600">Scoring Note</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr><td class="p-3 font-semibold">pH</td><td class="p-3">Target $4.5 - 5.5$</td><td class="p-3">Measure with pH paper.</td></tr>
+                            <tr><td class="p-3 font-semibold">Clarity</td><td class="p-3">Clear or Hazy</td><td class="p-3">Photograph for records.</td></tr>
+                            <tr><td class="p-3 font-semibold">Scent strength</td><td class="p-3">Scale $1-5$</td><td class="p-3">Higher score = stronger scent.</td></tr>
+                            <tr><td class="p-3 font-semibold">Skin feel (sting?)</td><td class="p-3">Scale $1-5$</td><td class="p-3"><span class="font-bold text-red-600">Low score is better</span> (1=low sting)</td></tr>
+                            <tr><td class="p-3 font-semibold">Stickiness</td><td class="p-3">Scale $1-5$</td><td class="p-3"><span class="font-bold text-red-600">Low score is better</span> (1=low stickiness)</td></tr>
+                            <tr><td class="p-3 font-semibold">Evaporation time</td><td class="p-3">Seconds (sec)</td><td class="p-3">Measure time to dry.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Decision Rule -->
+                    <div>
+                        <h4 class="text-xl font-semibold text-gray-700 mb-3 ui-font">B. Decision Rule</h4>
+                        <div class="bg-green-100 border-l-4 border-green-500 text-green-800 p-4 rounded-r-lg h-full">
+                            <h5 class="font-bold text-lg ui-font">The Best Formula will have:</h5>
+                            <ul class="list-disc list-inside mt-2">
+                                <li>Safe pH ($4.5-5.5$)</li>
+                                <li>Low sting score</li>
+                                <li>Low stickiness score</li>
+                                <li>Pleasant scent</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Label Requirements -->
+                    <div>
+                        <h4 class="text-xl font-semibold text-gray-700 mb-3 ui-font">C. Label Requirements</h4>
+                        <div class="bg-gray-100 border-l-4 border-gray-500 text-gray-800 p-4 rounded-r-lg h-full">
+                            <h5 class="font-bold text-lg ui-font">Labels Must Include:</h5>
+                            <ul class="list-disc list-inside mt-2">
+                                <li>Product Name (e.g., Rose Toner)</li>
+                                <li>Full Ingredient List</li>
+                                <li>Batch / Date of Mf'g</li>
+                                <li>Allergens (e.g., Rose)</li>
+                                <li>Shelf Life (e.g., "Use by...")</li>
+                                <li>Storage Instructions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CRITICAL STORAGE -->
+                <h4 class="text-xl font-semibold text-gray-700 mb-3 ui-font">D. Storage & Shelf Life</h4>
+                <div class="p-5 bg-red-100 border-l-4 border-red-600 text-red-900 rounded-r-lg">
+                    <h5 class="font-bold text-xl ui-font flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </Ssvg>
+                        CRITICAL SAFETY WARNING
+                    </h5>
+                    <p class="mt-2 text-lg">This product contains **NO PRESERVATIVES**.</p>
+                    <ul class="list-disc list-inside mt-2 pl-2">
+                        <li>It MUST be **refrigerated** at all times.</li>
+                        <li>It MUST be **used within 7 DAYS**.</li>
+                        <li>After 7 days, the product must be discarded to prevent skin infections.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- === JAVASCRIPT for TABS === -->
+    <script>
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabPanes = document.querySelectorAll('.tab-pane');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Deactivate all
+                tabButtons.forEach(b => b.classList.remove('active'));
+                tabPanes.forEach(p => p.classList.remove('active'));
+
+                // Activate clicked
+                button.classList.add('active');
+                document.getElementById(button.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
